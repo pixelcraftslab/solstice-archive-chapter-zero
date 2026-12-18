@@ -1,0 +1,4 @@
+{
+  "description": "Drop Tripo Studio exported .glb files into public/models/ and add their asset IDs to 'available' to automatically swap procedural geometry for Tripo 3D models.",
+  "available": []
+}

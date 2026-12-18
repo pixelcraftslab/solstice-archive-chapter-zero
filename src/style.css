@@ -1,0 +1,447 @@
+:root {
+  --bg: #0c1220;
+  --panel: rgba(15, 23, 38, 0.82);
+  --panel-strong: rgba(13, 19, 32, 0.94);
+  --border: rgba(255, 214, 138, 0.24);
+  --teal: #3bf0d8;
+  --amber: #ffc857;
+  --crimson: #ff5a5f;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#canvas-root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  user-select: none;
+}
+
+#canvas-root canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.hud {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+#hud-top {
+  top: 14px;
+}
+
+#hud-bottom {
+  bottom: 14px;
+  align-items: flex-end;
+}
+
+.hud-left,
+.hud-center,
+.hud-right,
+.lyra-card,
+.action-bar {
+  pointer-events: auto;
+}
+
+.hud-left {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  padding: 9px 14px;
+  border-radius: 12px;
+}
+
+.chamber-badge {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.chamber-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.hud-center {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.stat-pill {
+  background: var(--panel);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  backdrop-filter: blur(10px);
+  padding: 7px 12px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 78px;
+}
+
+.stat-pill.ai-pill {
+  min-width: 170px;
+  border-color: rgba(255, 200, 87, 0.35);
+}
+
+.stat-label {
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.stat-val {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 2px;
+  color: var(--text);
+}
+
+.hud-right {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+}
+
+.lyra-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 560px;
+  background: var(--panel);
+  border: 1px solid rgba(59, 240, 216, 0.35);
+  backdrop-filter: blur(10px);
+  padding: 11px 15px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.lyra-card.warning {
+  border-color: rgba(255, 90, 95, 0.65);
+}
+
+.lyra-card.success {
+  border-color: rgba(16, 185, 129, 0.7);
+}
+
+.lyra-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 10px var(--teal);
+  flex-shrink: 0;
+}
+
+.lyra-card.warning .lyra-dot {
+  background: var(--crimson);
+  box-shadow: 0 0 10px var(--crimson);
+}
+
+.action-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: var(--panel);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 0.12s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.action-btn.primary {
+  border-color: rgba(59, 240, 216, 0.55);
+  background: rgba(16, 52, 62, 0.85);
+}
+
+.action-btn:hover:not(:disabled) {
+  border-color: var(--amber);
+  transform: translateY(-1px);
+}
+
+.action-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.action-btn kbd {
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--amber);
+  font-family: inherit;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(16, 24, 39, 0.68), rgba(8, 12, 22, 0.92));
+  backdrop-filter: blur(6px);
+  padding: 20px;
+}
+
+.modal-card {
+  background: var(--panel-strong);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 32px;
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+
+.compact-card {
+  max-width: 440px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--amber);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.modal-card h1 {
+  font-size: 34px;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff8d6 0%, #ffc857 55%, #3bf0d8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+}
+
+.modal-card h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.subtitle,
+.modal-card p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #cbd5e1;
+  margin-bottom: 18px;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+.controls-grid > div {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 10px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.controls-grid strong {
+  font-size: 12px;
+  color: var(--teal);
+}
+
+.controls-grid span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-btn {
+  padding: 12px 26px;
+  border-radius: 11px;
+  border: none;
+  background: linear-gradient(135deg, #ffc857, #f59e0b);
+  color: #111827;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(255, 200, 87, 0.35);
+}
+
+.ghost-btn {
+  padding: 12px 20px;
+  border-radius: 11px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ghost-btn:hover {
+  border-color: var(--teal);
+}
+
+.meta-footnote {
+  margin-top: 16px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.chamber-select {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 20px;
+}
+
+.chamber-select button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.chamber-select button:hover {
+  border-color: var(--amber);
+}
+
+.stats-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.stats-summary .sum-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.stats-summary .sum-num {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--teal);
+}
+
+.stats-summary .sum-lbl {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.beyond-box {
+  background: rgba(59, 240, 216, 0.07);
+  border: 1px solid rgba(59, 240, 216, 0.28);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.beyond-label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--teal);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.beyond-box p {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+@media (max-width: 720px) {
+  .hud-center {
+    display: none;
+  }
+  .lyra-card {
+    max-width: 100%;
+    font-size: 12px;
+  }
+}

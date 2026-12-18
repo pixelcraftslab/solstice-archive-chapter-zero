@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solstice Archive: Chapter Zero</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="canvas-root"></div>
+
+    <!-- Top HUD Bar -->
+    <header id="hud-top" class="hud hidden">
+      <div class="hud-left">
+        <div class="chamber-badge" id="hud-chamber-code">CHAMBER 01 / 03</div>
+        <div class="chamber-title" id="hud-chamber-title">The Awakening</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="stat-pill">
+          <span class="stat-label">MONOLITHS</span>
+          <span class="stat-val" id="hud-monoliths">0 / 1</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">TURNS</span>
+          <span class="stat-val" id="hud-turns">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">SHIELD</span>
+          <span class="stat-val" id="hud-shield">■■</span>
+        </div>
+        <div class="stat-pill ai-pill" id="hud-ai-pill">
+          <span class="stat-label">ARCHIVIST AI</span>
+          <span class="stat-val" id="hud-ai-state">DORMANT</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button class="icon-btn" id="btn-mute" title="Toggle Audio">🔊</button>
+        <button class="icon-btn" id="btn-restart" title="Restart Chamber (Backspace)">↺</button>
+        <button class="icon-btn" id="btn-pause" title="Pause / Chambers (Esc)">☰</button>
+      </div>
+    </header>
+
+    <!-- Bottom LYRA-AI Tactical Comms & Actions -->
+    <footer id="hud-bottom" class="hud hidden">
+      <div class="lyra-card" id="lyra-card">
+        <div class="lyra-dot"></div>
+        <div class="lyra-text" id="lyra-text">
+          LYRA-AI: Initializing Solstice Archive telemetry...
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="action-btn secondary" id="btn-lyra" title="Ask LYRA-AI Solver (H)">
+          <span>✦ Ask LYRA</span><kbd>H</kbd>
+        </button>
+        <button class="action-btn primary" id="btn-decoy" title="Emit Acoustic Decoy Pulse (Space)">
+          <span>◎ Decoy Pulse</span><kbd>Space</kbd>
+        </button>
+        <button class="action-btn secondary" id="btn-orbit" title="Rotate Camera (Q/E or Right-Drag)">
+          <span>⟳ Orbit</span><kbd>Q/E</kbd>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Title Screen Overlay -->
+    <section id="overlay-title" class="overlay">
+      <div class="modal-card hero-card">
+        <div class="eyebrow">TRIPOTHON S1.5 · CHAPTER ZERO</div>
+        <h1>SOLSTICE ARCHIVE</h1>
+        <p class="subtitle">
+          Awaken the sunken Seed Vault. Redirect golden solar beams through bronze prisms,
+          outsmart an adaptive Archivist AI, and restore life to a forgotten sanctuary.
+        </p>
+        <div class="controls-grid">
+          <div><strong>Click / WASD</strong><span>Move AURA-0</span></div>
+          <div><strong>Click Prism / R</strong><span>Rotate Mirror</span></div>
+          <div><strong>Space</strong><span>Acoustic Decoy</span></div>
+          <div><strong>Right-Drag / Q·E</strong><span>Orbit Camera</span></div>
+        </div>
+        <div class="btn-row">
+          <button class="cta-btn" id="btn-start">Enter Chamber 01</button>
+        </div>
+        <div class="meta-footnote">
+          <span id="asset-mode-badge">3D Pipeline: Procedural + Tripo GLB Ready</span> · Pixelcraft Labs
+        </div>
+      </div>
+    </section>
+
+    <!-- Chamber Clear / Caught Transition Banner -->
+    <section id="overlay-banner" class="overlay hidden">
+      <div class="modal-card compact-card">
+        <div class="eyebrow" id="banner-eyebrow">CHAMBER RESTORED</div>
+        <h2 id="banner-title">The Awakening Complete</h2>
+        <p id="banner-body">The Seed Monolith blooms with golden light.</p>
+        <div class="btn-row">
+          <button class="cta-btn" id="btn-banner-action">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pause / Chamber Select Overlay -->
+    <section id="overlay-pause" class="overlay hidden">
+      <div class="modal-card compact-card">
+        <div class="eyebrow">ARCHIVE PAUSED</div>
+        <h2>Solstice Archive</h2>
+        <div class="chamber-select" id="chamber-select-list"></div>
+        <div class="btn-row">
+          <button class="cta-btn" id="btn-resume">Resume</button>
+          <button class="ghost-btn" id="btn-pause-restart">Restart Chamber</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- End of Chapter Zero Finale Screen -->
+    <section id="overlay-finale" class="overlay hidden">
+      <div class="modal-card hero-card finale-card">
+        <div class="eyebrow">END OF CHAPTER ZERO</div>
+        <h1>THE ARCHIVE AWAKENS</h1>
+        <p class="subtitle">
+          Both Seed Monoliths resonate in unison. Ancient roots break through the vault stone,
+          and the Central Spire sends a beacon across the drought-scarred horizon.
+        </p>
+        <div class="stats-summary" id="finale-stats"></div>
+        <div class="beyond-box">
+          <div class="beyond-label">BEYOND CHAPTER ZERO</div>
+          <p>
+            Coming next: <strong>Chapter I — The Glass Canopy</strong> introduces refractive color
+            splitters, multi-sentinel cooperative swarms, and living ecosystem restoration across 12 sunken vaults.
+          </p>
+        </div>
+        <div class="btn-row">
+          <button class="cta-btn" id="btn-replay">Play Chapter Zero Again</button>
+          <button class="ghost-btn" id="btn-finale-chambers">Chamber Select</button>
+        </div>
+        <div class="meta-footnote">Created by Pixelcraft Labs for Tripothon S1.5 Game Jam</div>
+      </div>
+    </section>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
